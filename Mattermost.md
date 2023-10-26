@@ -1,0 +1,8 @@
+## コマンドラインでのボットとの接続確認
+
+- Botアクセストークン: `i3kjhoc6k3fzuqsdejquhr5bwr`
+- Channel_ID: `5zeseysurpbudp114wgs7zsosa`
+
+``` shell
+curl -i -X POST -H 'Content-Type: application/json' -d '{"channel_id":"5zeseysurpbudp114wgs7zsosa", "message":"This is a message from a bot"}' -H 'Authorization: Bearer i3kjhoc6k3fzuqsdejquhr5bwr' http://127.0.0.1/api/v4/posts
+```
