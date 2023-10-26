@@ -1,3 +1,55 @@
+## gvm-setup
+
+1. gvm-setupを実行した際に以下のエラーが発生する場合がある。  
+    ![2023-10-25 8 32 24](https://github.com/01rabbit/BOCCHI/assets/16553787/0d9abb7d-b1c2-4bda-b288-8fe635e61c8f)  
+    以下のコマンドを実行すると現在のクラスターには2つのバージョンのpostgresqlがあることが確認できる
+
+    ``` shell
+    sudo pg_lsclusters
+    ```
+
+    ![2023-10-25 8 32 54](https://github.com/01rabbit/BOCCHI/assets/16553787/7219d183-0615-4c1c-b2ba-66427cc4a046)  
+    クラスターには少なくとも1つ以上のバージョンのpostgresql(15および16)があります。Postgresqlは自動的に16バージョンの新しいディレクトリを作成します。  
+  
+2. アップグレードするには、新しいバージョンを停止する必要があります。このコマンドを使用します。
+
+    ```shell
+    sudo pg_dropcluster 16 main --stop
+    ```
+
+    ![2023-10-25 8 33 42](https://github.com/01rabbit/BOCCHI/assets/16553787/ecf9af39-d38a-4d23-8a77-857d1438d1b0)
+  
+3. 次に、以下のコマンドを使用してアップグレードを開始します  
+
+    ``` shell
+    sudo pg_upgradecluster 15 main
+    ```
+
+    ![2023-10-25 8 35 01](https://github.com/01rabbit/BOCCHI/assets/16553787/1ce16579-ffbf-4250-af81-7a5729ab4729)  
+    ![2023-10-25 8 35 14](https://github.com/01rabbit/BOCCHI/assets/16553787/a7aaeb52-a46b-42bb-8ae4-f327776d3eac)  
+  
+4. 上の画像からわかるように、成功したならば、pg_dropclusterを使用して古いバージョンを安全に削除する。  
+
+    ```shell
+    sudo pg_dropcluster 15 main
+    ```
+
+    ![2023-10-25 8 35 43](https://github.com/01rabbit/BOCCHI/assets/16553787/b9070451-3ad7-43c1-9279-b9d26d1a2848)  
+  
+5. postgresqlの古いパッケージを削除  
+
+    ```shell
+    sudo apt purge postgresql-15 postgresql-client-15
+    ```
+
+    ![2023-10-25 8 36 28](https://github.com/01rabbit/BOCCHI/assets/16553787/3401fec8-e536-4f37-8eed-b9757cd8b5c0)  
+
+    最後にもう一度状態を確認知ると古いバージョンは削除されます。
+    ![2023-10-25 8 37 07](https://github.com/01rabbit/BOCCHI/assets/16553787/d300eb14-f254-482a-b98e-e0c74f28e7a4)  
+  
+6. もう一度、gvm-setupを実行するとうまく進みます。  
+    ![2023-10-25 8 37 50](https://github.com/01rabbit/BOCCHI/assets/16553787/318fd356-5384-4e5b-a0a4-e493415b7771)
+
 ## gvm-cli
 
 ### socket
