@@ -144,4 +144,7 @@ ExecStart=/usr/sbin/gsad --listen=0.0.0.0 --port=9392
 ```
 
 GVM サービスのイネーブル 次のサービスをイネーブルし、再ブート後自動的に立ち上がるようにします。
-`sudo systemctl enable greenbone-security-assistant.service`
+
+``` shell
+sudo systemctl enable greenbone-security-assistant.service
+```
